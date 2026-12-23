@@ -1,4 +1,4 @@
-FROM node:22.24.0-alpine as frontend
+FROM node:22.24.0-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 as frontend
 
 WORKDIR /app
 
@@ -10,7 +10,7 @@ COPY . /app
 
 RUN npm run build
 
-FROM nginx:1.29-alpine-slim
+FROM nginx:1.31-alpine-slim@sha256:16e1ee2677b0d3bd86f318c5d92e53e77fd84ee60a51313f712b805367059865
 
 COPY --from=frontend /app/dist /usr/share/nginx/html
 
